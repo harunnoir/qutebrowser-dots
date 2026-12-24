@@ -2,7 +2,7 @@ eff     https://www.eff.org
 fsf     https://www.fsf.org
 gnu     https://www.gnu.org
 dw      https://www.distrowatch.com
-arch    https://archlinux.org/ 
+arch    https://archlinux.org/
 man     https://www.systutorials.com/docs/linux/man
 
 gt      https://github.com/horanmustaplot
@@ -30,3 +30,63 @@ wiki    https://www.wikipedia.org
 
 gimi    https://gemini.google.com
 gpt     https://chat.openai.com
+
+# Money & finance
+investor    https://www.investor.gov/
+bogle       https://www.bogleheads.org/
+indiehacker https://www.indiehackers.com/
+kfinance    https://www.khanacademy.org/economics-finance-domain
+
+# Crypto
+btc         https://bitcoin.org/en/how-it-works
+btcfaq      https://bitcoin.org/en/faq
+eth         https://ethereum.org/en/learn/
+kbitcoin    https://www.khanacademy.org/economics-finance-domain/core-finance/money-and-banking/bitcoin
+seccrypto   https://www.sec.gov/securities-topics/crypto-assets
+cryptonw    https://www.nerdwallet.com/article/investing/cryptocurrency-7-things-to-know
+
+# General programming
+fcc         https://www.freecodecamp.org/
+odin        https://www.theodinproject.com/
+exercism    https://exercism.org/
+
+# Rust
+rust        https://www.rust-lang.org/learn
+rustbook    https://doc.rust-lang.org/book/
+rustex      https://doc.rust-lang.org/rust-by-example/
+rustlings   https://rustlings.cool/
+
+# C
+bgc         https://beej.us/guide/bgc/
+learnc      https://www.learn-c.org/
+cref        https://en.cppreference.com/w/c
+cs50        https://cs50.harvard.edu/x/
+
+# Go
+golearn     https://go.dev/learn/
+gotour      https://go.dev/tour/
+gobyexample https://gobyexample.com/
+goex        https://exercism.org/tracks/go
+
+# C++
+learncpp    https://www.learncpp.com/
+cppguide    https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
+cppex       https://exercism.org/tracks/cpp
+
+# Python
+pytut       https://docs.python.org/3/tutorial/
+learnpython https://www.learnpython.org/
+realpython  https://realpython.com/
+atbs        https://automatetheboringstuff.com/
+pyex        https://exercism.org/tracks/python
+cs50p       https://cs50.harvard.edu/python/
+
+# Other / future languages
+zig         https://ziglang.org/learn/
+nim         https://nim-lang.org/learn.html
+julia       https://julialang.org/learning/
+elixir      https://elixir-lang.org/learning/
+kotlin      https://kotlinlang.org/docs/getting-started.html
+ts          https://www.typescriptlang.org/docs/
+haskell     https://www.haskell.org/documentation/
+ocaml       https://ocaml.org/docs

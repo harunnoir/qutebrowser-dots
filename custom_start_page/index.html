@@ -1,90 +1,171 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Start Page</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Start</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #282828;
+        color: #d4be98;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        width: min(92vw, 560px);
+        text-align: center;
+      }
+      #time {
+        font-size: 3rem;
+        line-height: 1.1;
+        color: #ddc7a1;
+        font-variant-numeric: tabular-nums;
+      }
+      #date {
+        margin: 0.25rem 0 1.5rem;
+        color: #a89984;
+      }
+      form { display: flex; gap: 0.5rem; }
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.8rem 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #3c3836;
+        color: #fbf1c7;
+        font: inherit;
+        outline: none;
+      }
+      input:focus { box-shadow: 0 0 0 2px #d8a657; }
+      button {
+        padding: 0.8rem 1.1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #d8a657;
+        color: #282828;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { background: #e0b96e; }
+      .learn {
+        margin-top: 1.5rem;
+        color: #a89984;
+        font-size: 0.9rem;
+      }
+      .learn summary {
+        cursor: pointer;
+        user-select: none;
+        list-style: none;
+      }
+      .learn summary::-webkit-details-marker { display: none; }
+      .learn summary::after { content: " ▾"; }
+      .learn[open] summary::after { content: " ▴"; }
+      .groups {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+        text-align: left;
+      }
+      .groups h3 {
+        margin: 0 0 0.35rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #d8a657;
+      }
+      .groups a {
+        display: block;
+        padding: 0.15rem 0;
+        color: #d4be98;
+        text-decoration: none;
+      }
+      .groups a:hover { color: #d8a657; }
+    </style>
   </head>
   <body>
-    <div class="search-box">
-      <div class="search-form">
+    <main>
+      <div id="time"></div>
+      <div id="date"></div>
+      <form action="https://duckduckgo.com/" method="get">
         <input
-          type="text"
-          id="search-input"
+          name="q"
+          type="search"
           placeholder="Search DuckDuckGo..."
+          autocomplete="off"
+          autofocus
         />
-        <a href="#" id="search-button" onclick="performSearch()">Search</a>
-      </div>
-    </div>
-
-    <br />
-    <br />
-    <br />
-    <br />
-
-    <div class="quote-container">
-      <div class="quote" id="quote">
-        <!-- Random Steve Jobs Quote -->
-      </div>
-      <div class="quote-owner" id="quote-owner">
-        <!-- Quote Owner -->
-      </div>
-    </div>
-
-    <div class="time" id="time">00:00:00 AM</div>
-
-    <div class="age" id="age">Me: Calculating...</div>
-    <div class="categories">
-      <div class="card">
-        <h2>Professional</h2>
-        <a href="https://linkedin.com">LinkedIn</a>
-        <a href="https://paypal.com">PayPal</a>
-        <a href="https://gmail.com">Gmail</a>
-        <a href="https://binance.com">Binance</a>
-      </div>
-      <div class="card">
-        <h2>E-learning</h2>
-        <a href="https://coursera.org">Coursera</a>
-        <a href="https://edx.org">edX</a>
-        <a href="https://udemy.com">Udemy</a>
-        <a href="https://www.udacity.com/">Udacity</a>
-        <a href="https://www.linkedin.com/learning/">LinkedIn Learning</a>
-        <a href="https://www.pluralsight.com/">Pluralsight</a>
-      </div>
-      <div class="card">
-        <h2>Media</h2>
-        <a href="https://reddit.com">Reddit</a>
-        <a href="https://discord.com/channels/@me">Discord</a>
-        <a href="https://twitter.com">Twitter</a>
-        <a href="https://www.twitch.tv/">Twitch</a>
-        <a href="https://medium.com/">Medium</a>
-        <a href="https://news.ycombinator.com/">Hacker News</a>
-        <a href="https://stackoverflow.com/">Stack Overflow</a>
-      </div>
-      <div class="card">
-        <h2>IT</h2>
-        <a href="https://codeforces.com">Codeforces</a>
-        <a href="https://gitlab.com">GitLab</a>
-        <a href="https://github.com">GitHub</a>
-        <a href="https://wakatime.com/@horanmustaplot">Wakatime</a>
-      </div>
-      <div class="card">
-        <h2>AI</h2>
-        <a href="https://chatgpt.com/">ChatGPT</a>
-        <a href="https://www.phind.com/search?home=true">Phind</a>
-        <a href="https://gemini.google.com/app">Gemini</a>
-        <a href="https://claude.ai/">Claude</a>
-        <a href="https://pi.ai/onboarding">Pi</a>
-      </div>
-      <div class="card">
-        <h2>Extra</h2>
-        <a href="https://1337.com">1337</a>
-      </div>
-    </div>
-
-    <div class="footer">© 2024 Horan Mustaplot</div>
+        <button type="submit">Search</button>
+      </form>
+      <details class="learn">
+        <summary>Learning links</summary>
+        <div class="groups">
+          <div>
+            <h3>Money</h3>
+            <a href="https://www.investor.gov/">Investor.gov</a>
+            <a href="https://www.bogleheads.org/">Bogleheads</a>
+            <a href="https://www.indiehackers.com/">Indie Hackers</a>
+            <a href="https://www.khanacademy.org/economics-finance-domain">Khan Finance</a>
+          </div>
+          <div>
+            <h3>Crypto</h3>
+            <a href="https://bitcoin.org/en/how-it-works">Bitcoin</a>
+            <a href="https://ethereum.org/en/learn/">Ethereum</a>
+            <a href="https://www.khanacademy.org/economics-finance-domain/core-finance/money-and-banking/bitcoin">Khan Bitcoin</a>
+            <a href="https://www.sec.gov/securities-topics/crypto-assets">SEC Crypto</a>
+          </div>
+          <div>
+            <h3>Rust</h3>
+            <a href="https://doc.rust-lang.org/book/">The Book</a>
+            <a href="https://doc.rust-lang.org/rust-by-example/">By Example</a>
+            <a href="https://rustlings.cool/">Rustlings</a>
+          </div>
+          <div>
+            <h3>C / Go / C++</h3>
+            <a href="https://beej.us/guide/bgc/">Beej's C</a>
+            <a href="https://www.learncpp.com/">Learn C++</a>
+            <a href="https://go.dev/tour/">Go Tour</a>
+            <a href="https://gobyexample.com/">Go by Example</a>
+          </div>
+          <div>
+            <h3>Python</h3>
+            <a href="https://docs.python.org/3/tutorial/">Official Tutorial</a>
+            <a href="https://automatetheboringstuff.com/">Automate the Boring Stuff</a>
+            <a href="https://cs50.harvard.edu/python/">CS50P</a>
+          </div>
+          <div>
+            <h3>Future languages</h3>
+            <a href="https://ziglang.org/learn/">Zig</a>
+            <a href="https://nim-lang.org/learn.html">Nim</a>
+            <a href="https://julialang.org/learning/">Julia</a>
+            <a href="https://elixir-lang.org/learning/">Elixir</a>
+          </div>
+        </div>
+      </details>
+    </main>
+    <script>
+      const time = document.getElementById("time");
+      const date = document.getElementById("date");
+      function tick() {
+        const now = new Date();
+        time.textContent = now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        date.textContent = now.toLocaleDateString([], {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        });
+      }
+      tick();
+      setInterval(tick, 1000);
+    </script>
   </body>
 </html>
-

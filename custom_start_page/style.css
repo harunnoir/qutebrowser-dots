@@ -10,13 +10,13 @@
 }
 
 body {
-  background-image: url("./backgroud.jpg");
+  background-image: url("./background.jpg");
   background-size: contain; /* Changed from cover to contain */
   background-repeat: no-repeat;
   background-position: center center;
   background-color: #282828; /* Fallback color */
   color: #d4be98; /* Gruvbox Material foreground color */
-  font-family: "Roboto", Roboto, Roboto;
+  font-family: "Roboto", sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: center;
