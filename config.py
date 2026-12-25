@@ -7,6 +7,8 @@ config.load_autoconfig(False)
 start_page = (config.configdir / "custom_start_page" / "index.html").as_uri()
 c.url.start_pages = [start_page]
 c.url.default_page = start_page
+# QtWebEngine blocks navigation/search from local file:// pages unless allowed
+c.content.local_content_can_access_remote_urls = True
 
 # Fonts
 c.fonts.default_family = ["JetBrainsMono Nerd Font"]

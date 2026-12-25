@@ -20,16 +20,6 @@
         width: min(92vw, 560px);
         text-align: center;
       }
-      #time {
-        font-size: 3rem;
-        line-height: 1.1;
-        color: #ddc7a1;
-        font-variant-numeric: tabular-nums;
-      }
-      #date {
-        margin: 0.25rem 0 1.5rem;
-        color: #a89984;
-      }
       form { display: flex; gap: 0.5rem; }
       input {
         flex: 1;
@@ -54,21 +44,24 @@
         cursor: pointer;
       }
       button:hover { background: #e0b96e; }
-      .learn {
-        margin-top: 1.5rem;
-        color: #a89984;
-        font-size: 0.9rem;
-      }
-      .learn summary {
-        cursor: pointer;
-        user-select: none;
-        list-style: none;
-      }
-      .learn summary::-webkit-details-marker { display: none; }
-      .learn summary::after { content: " ▾"; }
-      .learn[open] summary::after { content: " ▴"; }
-      .groups {
+      .quick {
         margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem;
+      }
+      .quick a {
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        background: #32302f;
+        color: #d4be98;
+        font-size: 0.85rem;
+        text-decoration: none;
+      }
+      .quick a:hover { background: #d8a657; color: #282828; }
+      .groups {
+        margin-top: 1.25rem;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
         gap: 1rem;
@@ -91,8 +84,6 @@
   </head>
   <body>
     <main>
-      <div id="time"></div>
-      <div id="date"></div>
       <form action="https://duckduckgo.com/" method="get">
         <input
           name="q"
@@ -103,69 +94,86 @@
         />
         <button type="submit">Search</button>
       </form>
-      <details class="learn">
-        <summary>Learning links</summary>
-        <div class="groups">
-          <div>
-            <h3>Money</h3>
-            <a href="https://www.investor.gov/">Investor.gov</a>
-            <a href="https://www.bogleheads.org/">Bogleheads</a>
-            <a href="https://www.indiehackers.com/">Indie Hackers</a>
-            <a href="https://www.khanacademy.org/economics-finance-domain">Khan Finance</a>
-          </div>
-          <div>
-            <h3>Crypto</h3>
-            <a href="https://bitcoin.org/en/how-it-works">Bitcoin</a>
-            <a href="https://ethereum.org/en/learn/">Ethereum</a>
-            <a href="https://www.khanacademy.org/economics-finance-domain/core-finance/money-and-banking/bitcoin">Khan Bitcoin</a>
-            <a href="https://www.sec.gov/securities-topics/crypto-assets">SEC Crypto</a>
-          </div>
-          <div>
-            <h3>Rust</h3>
-            <a href="https://doc.rust-lang.org/book/">The Book</a>
-            <a href="https://doc.rust-lang.org/rust-by-example/">By Example</a>
-            <a href="https://rustlings.cool/">Rustlings</a>
-          </div>
-          <div>
-            <h3>C / Go / C++</h3>
-            <a href="https://beej.us/guide/bgc/">Beej's C</a>
-            <a href="https://www.learncpp.com/">Learn C++</a>
-            <a href="https://go.dev/tour/">Go Tour</a>
-            <a href="https://gobyexample.com/">Go by Example</a>
-          </div>
-          <div>
-            <h3>Python</h3>
-            <a href="https://docs.python.org/3/tutorial/">Official Tutorial</a>
-            <a href="https://automatetheboringstuff.com/">Automate the Boring Stuff</a>
-            <a href="https://cs50.harvard.edu/python/">CS50P</a>
-          </div>
-          <div>
-            <h3>Future languages</h3>
-            <a href="https://ziglang.org/learn/">Zig</a>
-            <a href="https://nim-lang.org/learn.html">Nim</a>
-            <a href="https://julialang.org/learning/">Julia</a>
-            <a href="https://elixir-lang.org/learning/">Elixir</a>
-          </div>
+      <nav class="quick" aria-label="Quick links">
+        <a href="https://github.com/">GitHub</a>
+        <a href="https://www.youtube.com/feed/subscriptions">YouTube</a>
+        <a href="https://mail.google.com/mail">Gmail</a>
+        <a href="https://www.reddit.com/">Reddit</a>
+        <a href="https://x.com/home">X</a>
+        <a href="https://discord.com/channels/@me">Discord</a>
+        <a href="https://chat.openai.com/">ChatGPT</a>
+        <a href="https://pwn.college/">pwn.college</a>
+        <a href="https://everythingmoe.com/">EverythingMoe</a>
+        <a href="https://witanime.site/">Witanime</a>
+        <a href="https://www.wikipedia.org/">Wikipedia</a>
+      </nav>
+      <div class="groups">
+        <div>
+          <h3>Learn Anything</h3>
+          <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a>
+          <a href="https://www.khanacademy.org/">Khan Academy</a>
+          <a href="https://www.freecodecamp.org/">freeCodeCamp</a>
+          <a href="https://openstax.org/">OpenStax</a>
         </div>
-      </details>
+        <div>
+          <h3>Tech &amp; Security</h3>
+          <a href="https://cs50.harvard.edu/x/">CS50</a>
+          <a href="https://teachyourselfcs.com/">Teach Yourself CS</a>
+          <a href="https://pwn.college/">pwn.college</a>
+          <a href="https://overthewire.org/wargames/">OverTheWire</a>
+        </div>
+        <div>
+          <h3>Career &amp; Money</h3>
+          <a href="https://80000hours.org/">80,000 Hours</a>
+          <a href="https://www.bogleheads.org/">Bogleheads</a>
+          <a href="https://www.investor.gov/">Investor.gov</a>
+          <a href="https://paulgraham.com/articles.html">Paul Graham Essays</a>
+        </div>
+        <div>
+          <h3>Life &amp; Mind</h3>
+          <a href="https://fs.blog/">Farnam Street</a>
+          <a href="https://jamesclear.com/">James Clear</a>
+          <a href="https://www.theschooloflife.com/">The School of Life</a>
+          <a href="https://ggia.berkeley.edu/">Greater Good in Action</a>
+        </div>
+        <div>
+          <h3>Health &amp; Body</h3>
+          <a href="https://examine.com/">Examine</a>
+          <a href="https://www.strongerbyscience.com/">Stronger by Science</a>
+          <a href="https://www.nhs.uk/live-well/">NHS Live Well</a>
+          <a href="https://www.health.harvard.edu/">Harvard Health</a>
+        </div>
+        <div>
+          <h3>Art</h3>
+          <a href="https://drawabox.com/">Drawabox</a>
+          <a href="https://www.proko.com/">Proko</a>
+          <a href="https://artsandculture.google.com/">Google Arts &amp; Culture</a>
+          <a href="https://www.metmuseum.org/art/collection">The Met Collection</a>
+          <a href="https://www.wikiart.org/">WikiArt</a>
+        </div>
+        <div>
+          <h3>Music</h3>
+          <a href="https://www.musictheory.net/">musictheory.net</a>
+          <a href="https://learningmusic.ableton.com/">Ableton Learning Music</a>
+          <a href="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory</a>
+          <a href="https://www.soundonsound.com/">Sound on Sound</a>
+          <a href="https://daily.bandcamp.com/">Bandcamp Daily</a>
+        </div>
+        <div>
+          <h3>Books</h3>
+          <a href="https://www.gutenberg.org/">Project Gutenberg</a>
+          <a href="https://standardebooks.org/">Standard Ebooks</a>
+          <a href="https://openlibrary.org/">Open Library</a>
+          <a href="https://librivox.org/">LibriVox</a>
+        </div>
+        <div>
+          <h3>Anime</h3>
+          <a href="https://everythingmoe.com/">EverythingMoe</a>
+          <a href="https://witanime.site/">Witanime</a>
+          <a href="https://anilist.co/">AniList</a>
+          <a href="https://myanimelist.net/">MyAnimeList</a>
+        </div>
+      </div>
     </main>
-    <script>
-      const time = document.getElementById("time");
-      const date = document.getElementById("date");
-      function tick() {
-        const now = new Date();
-        time.textContent = now.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-        date.textContent = now.toLocaleDateString([], {
-          weekday: "long",
-          month: "long",
-          day: "numeric",
-        });
-      }
-      tick();
-      setInterval(tick, 1000);
-    </script>
   </body>
 </html>
